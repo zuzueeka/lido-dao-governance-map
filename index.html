@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lido DAO Governance Map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ocean: #0085FF;
+      --sky: #00A3FF;
+      --ink: #131217;
+      --ink72: rgba(19, 18, 23, .72);
+      --ink50: rgba(19, 18, 23, .5);
+      --bg: #F8FAFC;
+      --white: #ffffff;
+      --coral: #D74758;
+      --teal: #0d9488;
+      --green: #16a34a;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 13px;
+      color: var(--ink50);
+      margin-top: 4px;
+    }
+
+    /* ═══ DAO ═══ */
+    .dao {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 32px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dao::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 163, 255, .15) 0%, transparent 50%, rgba(0, 133, 255, .1) 100%);
+      pointer-events: none;
+    }
+
+    .dao h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      position: relative;
+    }
+
+    .dao-sub {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, .5);
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .85);
+    }
+
+    .pill b {
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    /* ═══ Flow: three columns DAO → mechanism → Foundations ═══ */
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .flow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Vertical stems */
+    .stem {
+      width: 3px;
+      flex-shrink: 0;
+    }
+
+    .stem--top {
+      height: 28px;
+    }
+
+    .stem--bot {
+      height: 20px;
+    }
+
+    .stem--blue {
+      background: var(--sky);
+    }
+
+    .stem--coral {
+      background: var(--coral);
+    }
+
+    .stem--green {
+      background: var(--green);
+    }
+
+    .stem--amber {
+      background: var(--amber);
+    }
+
+    /* Arrow tip */
+    .tip {
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .tip--blue {
+      border-top: 10px solid var(--sky);
+    }
+
+    .tip--coral {
+      border-top: 10px solid var(--coral);
+    }
+
+    .tip--green {
+      border-top: 10px solid var(--green);
+    }
+
+    .tip--amber {
+      border-top: 10px solid var(--amber);
+    }
+
+    /* Mechanism cards */
+    .mech {
+      border-radius: 12px;
+      padding: 18px 20px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .mech--blue {
+      border: 2px solid rgba(0, 163, 255, .25);
+      background: rgba(0, 163, 255, .04);
+    }
+
+    .mech--green {
+      border: 2px solid rgba(22, 163, 74, .25);
+      background: rgba(22, 163, 74, .04);
+    }
+
+    .mech--amber {
+      border: 2px solid rgba(217, 119, 6, .25);
+      background: rgba(217, 119, 6, .04);
+    }
+
+    .mech--coral {
+      border: 2px solid rgba(215, 71, 88, .25);
+      background: rgba(215, 71, 88, .04);
+    }
+
+    .mech h4 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 8px;
+    }
+
+    .mech--blue h4 {
+      color: var(--sky);
+    }
+
+    .mech--green h4 {
+      color: var(--green);
+    }
+
+    .mech--amber h4 {
+      color: var(--amber);
+    }
+
+    .mech--coral h4 {
+      color: var(--coral);
+    }
+
+    .mech p,
+    .mech li {
+      font-size: 12px;
+      color: var(--ink72);
+      line-height: 1.6;
+    }
+
+    .mech ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 4px;
+    }
+
+    .mech ul li {
+      padding: 1px 0;
+    }
+
+    .mech ul li::before {
+      content: '\b7\a0';
+      font-weight: 800;
+    }
+
+    .mech--coral ul li::before {
+      color: var(--coral);
+    }
+
+    .mech--blue ul li::before {
+      color: var(--sky);
+    }
+
+    .mech--green ul li::before {
+      color: var(--green);
+    }
+
+    .mech--amber ul li::before {
+      color: var(--amber);
+    }
+
+    .badge-vacant {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: rgba(215, 71, 88, .12);
+      color: var(--coral);
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-egg {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: rgba(180, 83, 9, .15);
+      color: var(--amber-dark);
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      margin-left: 6px;
+      vertical-align: middle;
+      text-decoration: none;
+    }
+
+    .badge-egg:hover {
+      background: rgba(180, 83, 9, .25);
+    }
+
+
+    .mech-note {
+      font-size: 11px;
+      color: var(--ink50);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* ═══ Foundations area ═══ */
+    .fn-area {
+      border: 2px solid rgba(0, 163, 255, .25);
+      border-radius: 16px;
+      padding: 24px;
+      background: rgba(0, 163, 255, .03);
+      margin-top: 0;
+    }
+
+    .fn-area-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .fn-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fn-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .fn-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .fn-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fn-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: rgba(13, 148, 136, .1);
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: .2px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .fn-card .directors {
+      font-size: 12px;
+      color: var(--ink72);
+      margin-top: 4px;
+    }
+
+    .fn-card .links {
+      margin-top: 8px;
+    }
+
+    .fn-card .links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ocean);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fn-card .links a:hover {
+      text-decoration: underline;
+    }
+
+    .fn-card .supervisor {
+      font-size: 12px;
+      color: var(--ink50);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .cmtes {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cmtes-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .cmtes-list {
+      font-size: 12px;
+      color: var(--ink72);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .cmtes-dao {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ocean);
+      background: rgba(0, 133, 255, .08);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      letter-spacing: .2px;
+      text-transform: none;
+    }
+
+    .scroll {
+      overflow-x: auto;
+    }
+
+    .inner {
+      min-width: 800px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <h1>Lido DAO Governance Map</h1>
+      <p>April 2026</p>
+    </header>
+
+    <div class="scroll">
+      <div class="inner">
+
+        <!-- ═══ DAO ═══ -->
+        <div class="dao">
+          <div class="dao-sub">Lido DAO</div>
+          <h2>LDO Token Holders</h2>
+          <div class="pills">
+            <span class="pill"><b>Snapshot</b> &middot; off-chain &middot; 5% quorum</span>
+            <span class="pill"><b>Aragon</b> &middot; on-chain &middot; 5% quorum</span>
+            <span class="pill"><b>Easy Track</b> &middot; optimistic &middot; 0.5% veto</span>
+          </div>
+        </div>
+
+        <!-- ═══ Flow: three mechanism columns ═══ -->
+        <div class="flow">
+
+          <!-- 1. Foundations Governance -->
+          <div class="flow-col">
+            <div class="stem stem--top stem--green"></div>
+            <div class="mech mech--green">
+              <h4>Foundations Governance</h4>
+              <ul>
+                <li>Establish Foundations</li>
+                <li>Approve and amend bylaws</li>
+                <li>Can appoint and remove directors</li>
+              </ul>
+            </div>
+            <div class="stem stem--bot stem--green"></div>
+            <div class="tip tip--green"></div>
+          </div>
+
+          <!-- 2. Annual Funding -->
+          <div class="flow-col">
+            <div class="stem stem--top stem--amber"></div>
+            <div class="mech mech--amber">
+              <h4>Annual funding <a class="badge-egg" href="https://research.lido.fi/t/2026-ecosystem-grant-grequest-egg-executing-goose-3/10951" target="_blank">EGG-2026 &#x2197;</a></h4>
+              <ul>
+                <li>Approve Annual Ecosystem Grant Requests</li>
+                <li>Can reject Grant to remove operational capacity</li>
+              </ul>
+              <div class="mech-note">No limitation on funding alternative entities</div>
+            </div>
+            <div class="stem stem--bot stem--amber"></div>
+            <div class="tip tip--amber"></div>
+          </div>
+
+          <!-- 3. Emergency Supervisor -->
+          <div class="flow-col">
+            <div class="stem stem--top stem--coral"></div>
+            <div class="mech mech--coral">
+              <h4>Emergency Supervisor <span class="badge-vacant">Vacant</span></h4>
+              <ul>
+                <li>Can appoint Emergency Supervisor </li>
+              </ul>
+              <div class="mech-note">The Emergency Supervisor can remove/appoint BORG directors,
+                multisig members, personnel and the supervisor to the extent necessary or desirable handle the
+                applicable Adverse Event.</div>
+              <div class="mech-note">12-month tenure, renewable</div>
+
+            </div>
+            <div class="stem stem--bot stem--coral"></div>
+            <div class="tip tip--coral"></div>
+          </div>
+
+        </div>
+
+        <!-- ═══ Foundations ═══ -->
+        <div class="fn-area">
+          <div class="fn-area-title">Lido Foundations</div>
+
+          <div class="fn-cards">
+            <!-- Labs -->
+            <div class="fn-card">
+              <h4>Lido Labs Foundation <span class="fn-badge">Cayman Islands</span></h4>
+              <div class="directors">Directors: Sam Kozin &middot; Konstantin &middot; Jacobus Pietersen </div>
+              <div class="links">
+                <a href="https://research.lido.fi/t/establishment-of-lido-labs-borg-foundation-as-a-lido-dao-adjacent-foundation/9344"
+                  target="_blank">Establishment proposal &mdash; approved Jan, 2025 &rarr;</a>
+              </div>
+              <div class="cmtes">
+                <div class="cmtes-label">Committees &amp; multisigs <span class="cmtes-dao">mandates approved by
+                    DAO</span></div>
+                <div class="cmtes-list">stVaults Committee &middot; TRP &middot; etc.</div>
+              </div>
+            </div>
+
+            <!-- Ecosystem -->
+            <div class="fn-card">
+              <h4>Lido Ecosystem Foundation <span class="fn-badge">Cayman Islands</span></h4>
+              <div class="directors">Directors: adcv &middot; Sarah Wheeler</div>
+              <div class="links">
+                <a href="https://research.lido.fi/t/establishment-of-lido-ecosystem-borg-foundation-as-a-lido-dao-adjacent-foundation/9345"
+                  target="_blank">Establishment proposal &mdash; approved Jan, 2025 &rarr;</a>
+              </div>
+              <div class="cmtes">
+                <div class="cmtes-label">Committees &amp; multisigs <span class="cmtes-dao">mandates approved by
+                    DAO</span></div>
+                <div class="cmtes-list">Growth &middot; TMC &middot; NEC &middot; LEGO &middot; etc.</div>
+              </div>
+            </div>
+
+            <!-- Alliance -->
+            <div class="fn-card fn-card--wide">
+              <h4>Lido Alliance BORG <span class="fn-badge">Cayman Islands</span></h4>
+              <div class="directors">Directors: adcv &middot; Shaun Musuka</div>
+              <div class="supervisor">Supervisor: MetaLeX Pro LLP (Cayman law, passive, temporary - replacement pending
+                DAO vote)</div>
+              <div class="links">
+                <a href="https://research.lido.fi/t/organize-the-lido-alliance-program-as-a-lido-dao-adjacent-borg/8173"
+                  target="_blank">Establishment proposal &mdash; approved Sep, 2024 &rarr;</a>
+                <a href="https://research.lido.fi/t/lido-alliance-borg-amendment-of-bylaws-to-enable-goose-3-execution/10959"
+                  target="_blank">Bylaws amendment &mdash; approved Dec, 2025 &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="footer">Sources: research.lido.fi &middot; docs.lido.fi &middot; BORG proposals &middot; Multisig Policy
+      3.0</p>
+  </div>
+</body>
+
+</html>
